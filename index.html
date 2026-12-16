@@ -241,6 +241,7 @@
     }
     .scenario-card h3 { margin: 16px 0 3px; font-size: 1.18rem; }
     .scenario-card p { max-width: 40ch; color: var(--muted); line-height: 1.55; }
+    .industry-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; }
     h2 { line-height: 1.16; }
 
     /* HOW IT WORKS */
@@ -470,7 +471,7 @@
     <li><a href="#service-scenarios">Industries</a></li>
     <li><a href="#features">Features</a></li>
     <li><a href="#resources">Resources</a></li>
-    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="/pricing">Pricing</a></li>
     <li><a href="#faq">FAQ</a></li>
   </ul>
   <div class="nav-actions" id="guest-actions">
@@ -491,7 +492,7 @@
       <p class="hero-sub">Ring &amp; Booked is an AI phone receptionist for your business. It answers questions, books open times on your calendar, and takes messages for your team, even after hours.</p>
       <div class="hero-btns">
         <a href="/onboarding.html" class="btn-primary">Start 7-Day Free Trial</a>
-        <a href="#pricing" class="price-link">See pricing</a>
+        <a href="/pricing" class="price-link">See pricing</a>
       </div>
       <p class="hero-note">Your trial starts when your phone service goes live.</p>
     </div>
@@ -513,7 +514,7 @@
   <div class="container" style="text-align:center">
     <div class="section-label">How it works</div>
     <h2>Keep your number. We handle setup.</h2>
-    <p class="section-sub" style="margin:0 auto">You choose which calls to forward and what the receptionist can book.</p>
+    <p class="section-sub" style="margin:0 auto">You choose which calls to forward and what the <a class="price-link" href="/ai-answering-service">AI answering service</a> can book.</p>
     <div class="steps">
       <div class="step">
         <div class="step-num">01</div>
@@ -559,6 +560,10 @@
         <p>While you meet with a client, the receptionist can offer a consultation time or take a callback request.</p>
       </article>
     </div>
+    <div class="industry-links">
+      <a class="price-link" href="/hvac-answering-service">HVAC answering service</a>
+      <a class="price-link" href="/answering-service-for-contractors">Answering service for contractors</a>
+    </div>
   </div>
 </section>
 
@@ -586,6 +591,7 @@
     <h2>Pricing that scales with your call volume</h2>
     <p class="section-sub" style="margin:0 auto">Every plan is set up and tested for you, and starts with a 7-day free trial. Clear included minutes, transparent overage pricing, cancel anytime.</p>
 
+    <p><a class="price-link" href="/pricing">Estimate your monthly cost</a></p>
     <div class="pricing-toggle">
       <span class="toggle-label active" data-period="monthly">Monthly</span>
       <button class="toggle-switch" id="billing-toggle" role="switch" aria-checked="false" onclick="toggleBilling()" aria-label="Toggle annual billing">
@@ -884,6 +890,7 @@ function applyPrivacyChoice(choice) {
   localStorage.setItem(PRIVACY_CONSENT_KEY, choice);
   document.getElementById('privacy-banner').hidden = true;
   if (choice === 'accepted') { window.rabEnableOptionalAnalytics?.(); loadSupportChat(); }
+  else window.rabDisableOptionalAnalytics?.();
 }
 function showPrivacyChoices() { document.getElementById('privacy-banner').hidden = false; }
 const savedPrivacyChoice = localStorage.getItem(PRIVACY_CONSENT_KEY);
@@ -1011,7 +1018,35 @@ let authMode = 'signup';
 let selectedPlan = null;
 let selectedBillingPeriod = 'monthly';
 let pricingBillingState = null;
-if (new URLSearchParams(location.search).get('trial') === '1') sessionStorage.setItem('account-after-auth', 'onboarding');
+const authParams = new URLSearchParams(location.search);
+const trialRequested = authParams.get('trial') === '1';
+const PENDING_EMAIL_SETUP = 'rab-pending-email-setup';
+let onboardingContinued = false;
+
+function startOnboardingSignup() {
+  sessionStorage.setItem('account-after-auth', 'onboarding');
+  selectedPlan = null;
+  setAuthMode('signup');
+  openModal('auth-modal');
+  document.getElementById('auth-name').focus();
+}
+
+function continueOnboarding(user) {
+  if (onboardingContinued) return true;
+  if (!user) return false;
+  const sameTabSetup = sessionStorage.getItem('account-after-auth') === 'onboarding';
+  let verifiedEmailSetup = false;
+  try {
+    const pending = JSON.parse(localStorage.getItem(PENDING_EMAIL_SETUP) || 'null');
+    verifiedEmailSetup = pending?.userId === user.id && pending.expiresAt > Date.now();
+    if (verifiedEmailSetup || (pending && pending.expiresAt <= Date.now())) localStorage.removeItem(PENDING_EMAIL_SETUP);
+  } catch { /* The same-tab setup still works with local storage unavailable. */ }
+  if (!sameTabSetup && !verifiedEmailSetup) return false;
+  sessionStorage.removeItem('account-after-auth');
+  onboardingContinued = true;
+  location.assign('/onboarding');
+  return true;
+}
 try {
   if (CLIENT_CONFIG.supabaseUrl && CLIENT_CONFIG.supabaseAnonKey) client = supabase.createClient(CLIENT_CONFIG.supabaseUrl, CLIENT_CONFIG.supabaseAnonKey);
 } catch (error) { console.error('Account service unavailable', error); }
@@ -1053,6 +1088,7 @@ async function refreshAccount() {
     const info = await billingRequest({ action: 'status' });
     const { data: { user: verifiedUser } } = await client.auth.getUser();
     pricingBillingState = verifiedUser?.id === user.id && info?.ownerId === user.id ? info : null;
+    if (pricingBillingState) window.rabTrackServiceActivation?.(pricingBillingState);
   }
   catch { pricingBillingState = null; }
   renderPlanActions();
@@ -1110,7 +1146,10 @@ async function beginPlan(plan) {
   finally { if (button) { button.textContent = label || 'Upgrade to Growth'; button.removeAttribute('aria-busy'); } }
 }
 document.getElementById('login-link').addEventListener('click', e => { e.preventDefault(); setAuthMode('login'); openModal('auth-modal'); });
-document.getElementById('signup-link').addEventListener('click', e => { e.preventDefault(); setAuthMode('signup'); openModal('auth-modal'); });
+document.getElementById('signup-link').addEventListener('click', e => {
+  e.preventDefault();
+  startOnboardingSignup();
+});
 document.getElementById('account-button').addEventListener('click', () => location.assign('/account.html'));
 async function billingRequest(payload) {
   if (!client) throw new Error('Account service is unavailable. Please try again shortly.');
@@ -1143,11 +1182,15 @@ document.getElementById('forgot-password').addEventListener('click', async () =>
   button.textContent = 'Forgot password?';
 });
 document.getElementById('google-login').addEventListener('click', async () => {
+  if (!client) {
+    setStatus('auth-status', 'Account service is unavailable. Please try again shortly.', '#b42332');
+    return;
+  }
   if (authMode === 'signup' && !document.getElementById('auth-legal-consent').checked) {
     setStatus('auth-status', 'Please confirm your eligibility and agreement to the Terms and Privacy Policy.', '#92400e'); return;
   }
   if (authMode === 'signup') sessionStorage.setItem('pending-legal-consent', new Date().toISOString());
-  sessionStorage.setItem('account-after-auth', 'yes');
+  if (sessionStorage.getItem('account-after-auth') !== 'onboarding') sessionStorage.setItem('account-after-auth', 'yes');
   // Start OAuth from a fully signed-out session so a different Google account
   // cannot inherit the previous browser user's UI state or access token.
   const { error: signoutError } = await client.auth.signOut({ scope: 'global' });
@@ -1165,27 +1208,46 @@ document.getElementById('auth-form').addEventListener('submit', async e => {
   if (authMode === 'signup' && !document.getElementById('auth-legal-consent').checked) {
     setStatus('auth-status', 'Please confirm your eligibility and agreement to the Terms and Privacy Policy.', '#92400e'); return;
   }
-  const submit = document.getElementById('auth-submit'); submit.disabled = true; submit.textContent = authMode === 'signup' ? 'Creating account...' : 'Logging in...';
-  const email = document.getElementById('auth-email').value.trim(); const password = document.getElementById('auth-password').value;
-  let result;
-  if (authMode === 'signup') result = await client.auth.signUp({ email, password, options: { data: { full_name: document.getElementById('auth-name').value.trim(), legal_consent_version: '2026-10-25-v1', legal_consent_at: new Date().toISOString() } } });
-  else result = await client.auth.signInWithPassword({ email, password });
-  if (result.error) setStatus('auth-status', result.error.message, '#b42332');
-  else if (authMode === 'signup' && !result.data.session) setStatus('auth-status', 'Check your email to confirm your account, then return to log in.', '#14734b');
-  else {
-    if (authMode === 'signup') trackEvent('sign_up', { method: 'email' });
-    closeModals(); await refreshAccount();
-    if (sessionStorage.getItem('account-after-auth') === 'onboarding') { sessionStorage.removeItem('account-after-auth'); location.assign('/onboarding.html'); }
-    else if (selectedPlan) showCheckout(selectedPlan);
+  const submit = document.getElementById('auth-submit');
+  const signingUp = authMode === 'signup';
+  submit.disabled = true;
+  submit.textContent = signingUp ? 'Creating account...' : 'Logging in...';
+  try {
+    if (!client) throw new Error('Account service is unavailable. Please try again shortly.');
+    const email = document.getElementById('auth-email').value.trim();
+    const password = document.getElementById('auth-password').value;
+    const result = signingUp
+      ? await client.auth.signUp({ email, password, options: { data: { full_name: document.getElementById('auth-name').value.trim(), legal_consent_version: '2026-10-25-v1', legal_consent_at: new Date().toISOString() } } })
+      : await client.auth.signInWithPassword({ email, password });
+    if (result.error) throw result.error;
+    if (signingUp && !result.data.session) {
+      if (result.data.user?.id && sessionStorage.getItem('account-after-auth') === 'onboarding') {
+        try {
+          localStorage.setItem(PENDING_EMAIL_SETUP, JSON.stringify({ userId: result.data.user.id, expiresAt: Date.now() + 86400000 }));
+        } catch { /* Keep the email verification flow usable without local storage. */ }
+      }
+      setStatus('auth-status', 'Check your email to confirm your account, then continue your setup.', '#14734b');
+      return;
+    }
+    if (signingUp) trackEvent('sign_up', { method: 'email' });
+    closeModals();
+    if (continueOnboarding(result.data.user)) return;
+    await refreshAccount();
+    if (selectedPlan) showCheckout(selectedPlan);
     else openModal('account-modal');
+  } catch (error) {
+    setStatus('auth-status', error.message, '#b42332');
+  } finally {
+    submit.disabled = false;
+    submit.textContent = authMode === 'signup' ? 'Create account' : 'Log in';
   }
-  submit.disabled = false; submit.textContent = authMode === 'signup' ? 'Create account' : 'Log in';
 });
 document.getElementById('checkout-button').addEventListener('click', async () => {
   if (!document.getElementById('billing-consent').checked) { setStatus('checkout-status', 'Please accept the billing terms to continue.', '#92400e'); return; }
   const button = document.getElementById('checkout-button'); button.disabled = true; button.textContent = 'Opening Stripe…';
   try {
-    const data = await billingRequest({ action: 'checkout', plan: selectedPlan, period: selectedBillingPeriod, consent: true, consentVersion: '2026-10-25-v1' });
+    const landingPath = window.rabGetLandingPath?.();
+    const data = await billingRequest({ action: 'checkout', plan: selectedPlan, period: selectedBillingPeriod, consent: true, consentVersion: '2026-10-25-v1', ...(landingPath ? { landingPath } : {}) });
     if (!data?.url || new URL(data.url).hostname !== 'checkout.stripe.com') throw new Error('Unable to open secure checkout.');
     trackEvent('begin_checkout', { plan: selectedPlan, billing_period: selectedBillingPeriod });
     window.location.assign(data.url);
@@ -1202,13 +1264,14 @@ if (client) {
     }
     renderAccount(session?.user || null);
     setTimeout(() => refreshAccount(), 0);
-    if (session?.user && sessionStorage.getItem('account-after-auth') === 'onboarding') { sessionStorage.removeItem('account-after-auth'); location.assign('/onboarding.html'); }
-    else if (session?.user && sessionStorage.getItem('account-after-auth') === 'yes') { sessionStorage.removeItem('account-after-auth'); location.assign('/account.html'); }
+    if (continueOnboarding(session?.user)) return;
+    if (session?.user && sessionStorage.getItem('account-after-auth') === 'yes') { sessionStorage.removeItem('account-after-auth'); location.assign('/account.html'); }
   });
   const result = new URLSearchParams(window.location.search).get('billing');
   if (result) location.replace('/account.html?billing=' + encodeURIComponent(result));
-  if (new URLSearchParams(location.search).get('login') === '1') { setAuthMode('login'); openModal('auth-modal'); }
+  if (authParams.get('login') === '1' && !trialRequested) { setAuthMode('login'); openModal('auth-modal'); }
 }
+if (trialRequested) startOnboardingSignup();
 
 </script>
 

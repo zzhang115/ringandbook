@@ -9,10 +9,13 @@
 
 ## Useful pages
 
+- [Pricing and Cost Calculator](https://ringandbooked.com/pricing): Published plans, included minutes, and a monthly usage estimator.
 - [AI Answering Service](https://ringandbooked.com/ai-answering-service): Done-for-you AI call answering for service businesses.
 - [After-hours Call Answering](https://ringandbooked.com/after-hours-call-answering): Configured call handling for calls that arrive when a team is unavailable.
 - [AI Appointment Booking](https://ringandbooked.com/ai-appointment-booking): How the receptionist can book eligible callers into Cal.com.
 - [AI Receptionist for Service Businesses](https://ringandbooked.com/ai-receptionist-for-service-businesses): Configuration topics for service-business call handling.
+- [HVAC Answering Service](https://ringandbooked.com/hvac-answering-service): Heating and cooling call intake, approved visit scheduling, and after-hours routing.
+- [Answering Service for Contractors](https://ringandbooked.com/answering-service-for-contractors): Project inquiry intake, estimate scheduling, and messages about active jobs.
 - [How Ring & Booked Works](https://ringandbooked.com/how-ring-and-booked-works): A transparent explanation of the done-for-you setup, testing, launch, and operating boundaries.
 - [Resources](https://ringandbooked.com/resources): Practical call-handling checklists for service businesses.
 - [After-hours Call-Handling Checklist](https://ringandbooked.com/after-hours-call-handling-checklist): A planning checklist for booking, transfer, message, and emergency boundaries.

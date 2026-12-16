@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="/onboarding.css">
   <style>.legal-note{margin:14px 0 0;color:var(--muted);font-size:13px;line-height:1.5}.legal-note a{color:var(--accent)}</style>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="/privacy-consent.css">
+  <script defer src="/analytics-events.js"></script>
+  <script defer src="/privacy-consent.js"></script>
   <script defer src="/onboarding.js"></script>
 </head>
 <body>
@@ -18,12 +21,12 @@
     <a class="back-link" href="/">← Back to website</a>
   </header>
   <main id="onboarding-main">
-    <section id="onboarding-gate" class="gate" role="status">Checking your account…</section>
+    <section id="onboarding-gate" class="gate" role="status">Checking your account… <a href="/?trial=1">Open the account setup page</a>.</section>
     <section id="onboarding-shell" hidden>
       <div class="intro">
         <p class="eyebrow">START YOUR FREE SETUP</p>
         <h1>Tell us how your business works.</h1>
-        <p>We use these details to build and test your AI receptionist. This is a done-for-you setup—not a self-serve configuration screen.</p>
+        <p>We use these details to build and test your AI receptionist. Our team configures the receptionist for you.</p>
         <div class="expectation"><strong>Your 7-day free trial begins when your phone service is live.</strong><span>Nothing in this form turns on calls or starts billing.</span></div>
       </div>
 

@@ -40,10 +40,13 @@
 
 - [Home, features, pricing, and FAQ](https://ringandbooked.com/)
 - [AI Receptionist Video Demo](https://ringandbooked.com/watch-ai-receptionist-demo)
+- [Pricing and Cost Calculator](https://ringandbooked.com/pricing): Published plans, included minutes, and a monthly usage estimator.
 - [AI Answering Service](https://ringandbooked.com/ai-answering-service)
 - [After-hours Call Answering](https://ringandbooked.com/after-hours-call-answering)
 - [AI Appointment Booking](https://ringandbooked.com/ai-appointment-booking)
 - [AI Receptionist for Service Businesses](https://ringandbooked.com/ai-receptionist-for-service-businesses)
+- [HVAC Answering Service](https://ringandbooked.com/hvac-answering-service): Heating and cooling call intake, approved visit scheduling, and after-hours routing.
+- [Answering Service for Contractors](https://ringandbooked.com/answering-service-for-contractors): Project inquiry intake, estimate scheduling, and messages about active jobs.
 - [How Ring & Booked Works](https://ringandbooked.com/how-ring-and-booked-works)
 - [Resources](https://ringandbooked.com/resources)
 - [After-hours Call-Handling Checklist](https://ringandbooked.com/after-hours-call-handling-checklist)

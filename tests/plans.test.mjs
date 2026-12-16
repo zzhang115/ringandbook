@@ -36,3 +36,30 @@ test('all inline scripts parse and checkout respects all four prices', () => {
     assert.ok(elements['billing-terms'].textContent.includes(expected));
   }
 });
+
+test('public calculator agrees with the published plans and overage rounding', async () => {
+  const { estimateMonthlyCost } = await import('../pricing-estimate.mjs');
+  const pricing = fs.readFileSync(new URL('../pricing.html', import.meta.url), 'utf8');
+  for (const name of ['starter', 'growth']) {
+    const plan = selectPlan(name, 'monthly');
+    const match = pricing.match(new RegExp(`data-plan-name="${name}" data-monthly-cents="(\\d+)" data-included="(\\d+)"`));
+    assert.equal(Number(match?.[1]), plan.amount);
+    assert.equal(Number(match?.[2]), plan.minutes);
+    const overage = Number(pricing.match(/data-overage-cents="(\d+)"/)?.[1]);
+    assert.equal(overage, 35);
+    const estimate = estimateMonthlyCost(101, 2.5, plan.minutes, plan.amount, overage);
+    assert.equal(estimate.minutes, 253);
+    assert.equal(estimate.additionalMinutes, overageMinutes(101 * 150, plan.minutes));
+  }
+  assert.equal(estimateMonthlyCost(100, 4, 250, 8900, 35).totalCents, 14150);
+  assert.equal(estimateMonthlyCost(0, 4, 700, 18900, 35).totalCents, 18900);
+  assert.throws(() => estimateMonthlyCost(-1, 4, 250, 8900, 35), RangeError);
+});
+
+test('marketing attribution excludes private paths and untrusted URL data', async () => {
+  const { marketingLandingMetadata } = await import('../supabase/functions/_shared/landing-path.mjs');
+  assert.deepEqual(marketingLandingMetadata('/hvac-answering-service'), { rab_landing_path: '/hvac-answering-service' });
+  for (const path of [undefined, null, '/account', '/onboarding', '/pricing?ref=example', 'https://other.example/pricing']) {
+    assert.deepEqual(marketingLandingMetadata(path), {});
+  }
+});

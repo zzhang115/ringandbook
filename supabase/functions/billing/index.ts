@@ -1,5 +1,6 @@
 import { account, checked, cors, db, errorResponse, HttpError, required, siteUrl, stripe, syncSubscription, updateAccount, userFor, withLock } from '../_shared/runtime.ts';
 import { publicAccount, selectPlan } from '../_shared/plans.mjs';
+import { marketingLandingMetadata } from '../_shared/landing-path.mjs';
 
 const BILLING_CONSENT_VERSION = '2026-10-25-v1';
 const LEGACY_BILLING_CONSENT_VERSION = '2026-09-20-v1';
@@ -25,7 +26,8 @@ export async function handleBilling(req: Request) {
         await syncSubscription(row.stripe_subscription_id);
         row = await account(user.id);
       }
-      return Response.json({ ...publicAccount(row), ownerId: user.id }, { headers });
+      const serviceActivatedAt = row?.stripe_subscription_id ? row.activated_at ?? null : null;
+      return Response.json({ ...publicAccount(row), ownerId: user.id, serviceActivatedAt }, { headers });
     }
     if (body.action === 'portal') {
       const row = await account(user.id);
@@ -79,6 +81,9 @@ export async function handleBilling(req: Request) {
       ? BILLING_CONSENT_VERSION
       : LEGACY_BILLING_CONSENT_VERSION;
     const e2eTestMode = Deno.env.get('BILLING_E2E_TEST_MODE') === 'true';
+    const landingMetadata: Record<string, string> = e2eTestMode ? {} : marketingLandingMetadata(body.landingPath);
+    // Preserve the Checkout option used by production. Stripe's pinned SDK types predate this field.
+    const managedPaymentsDisabled = { managed_payments: { enabled: false } };
     checked(await db.from('billing_accounts').upsert({ user_id: user.id, plan: body.plan, period: body.period }, { onConflict: 'user_id', ignoreDuplicates: true }));
     const result = await withLock(user.id, async () => {
       let row = await account(user.id);
@@ -93,6 +98,16 @@ export async function handleBilling(req: Request) {
         const customer = await stripe.customers.create({ email: user.email, metadata: { app: 'ringandbooked', user_id: user.id } }, { idempotencyKey: `rab-customer-${user.id}` });
         await updateAccount(user.id, { stripe_customer_id: customer.id });
         row = await account(user.id);
+      }
+      if (landingMetadata.rab_landing_path) {
+        try {
+          const customer = await stripe.customers.retrieve(row.stripe_customer_id);
+          if (!customer.deleted && !customer.metadata.rab_landing_path) {
+            await stripe.customers.update(row.stripe_customer_id, { metadata: landingMetadata });
+          }
+        } catch {
+          console.warn('Marketing landing attribution was not recorded; checkout continued.');
+        }
       }
       if (row.stripe_setup_session_id) {
         const previous = await stripe.checkout.sessions.retrieve(row.stripe_setup_session_id);
@@ -115,7 +130,7 @@ export async function handleBilling(req: Request) {
           const testPrice = required(`STRIPE_E2E_TEST_PRICE_${body.plan.toUpperCase()}_${body.period.toUpperCase()}`);
           session = await stripe.checkout.sessions.create({
             mode: 'subscription', payment_method_types: ['card'], customer: row.stripe_customer_id,
-            managed_payments: { enabled: false }, client_reference_id: user.id,
+            ...managedPaymentsDisabled, client_reference_id: user.id,
             line_items: [{ price: testPrice, quantity: 1 }],
             metadata: { app: 'ringandbooked', user_id: user.id, generation: row.checkout_generation, purpose: 'e2e_live_test' },
             subscription_data: { metadata: { app: 'ringandbooked', user_id: user.id, plan: row.plan, period: row.period, purpose: 'e2e_live_test' } },
@@ -128,9 +143,9 @@ export async function handleBilling(req: Request) {
             mode: 'setup', payment_method_types: ['card'], customer: row.stripe_customer_id,
             // The account defaults to Stripe Managed Payments, which does not
             // support Setup mode. This flow deliberately only saves a method.
-            managed_payments: { enabled: false },
+            ...managedPaymentsDisabled,
             client_reference_id: user.id,
-            metadata: { app: 'ringandbooked', user_id: user.id, generation: row.checkout_generation },
+            metadata: { app: 'ringandbooked', user_id: user.id, generation: row.checkout_generation, ...landingMetadata },
             setup_intent_data: { metadata: { app: 'ringandbooked', user_id: user.id } },
             success_url: `${siteUrl}/?billing=setup_complete`, cancel_url: `${siteUrl}/?billing=canceled#pricing`,
           }, { idempotencyKey: `rab-setup-${row.checkout_generation}` });

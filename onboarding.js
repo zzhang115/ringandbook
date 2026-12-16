@@ -47,6 +47,7 @@ form.addEventListener('submit', async event => {
     const profile = { ...values(), user_id:user.id, onboarding_submitted_at:new Date().toISOString(), updated_at:new Date().toISOString() };
     const { error } = await client.from('merchant_profiles').upsert(profile);
     if (error) throw error;
+    window.rabTrackEvent?.('setup_submitted');
     form.hidden = true; document.querySelector('.progress').hidden = true; document.querySelector('.intro').hidden = true; document.getElementById('complete-panel').hidden = false;
   } catch { setStatus('We could not save your request. Please try again and keep this page open.', true); button.disabled = false; }
 });

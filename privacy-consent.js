@@ -14,6 +14,7 @@
     const banner = document.getElementById(bannerId);
     if (banner) banner.hidden = true;
     if (choice === 'accepted') window.rabEnableOptionalAnalytics?.();
+    else window.rabDisableOptionalAnalytics?.();
   }
 
   function createPrivacyControls() {

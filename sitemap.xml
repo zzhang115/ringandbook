@@ -2,39 +2,51 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ringandbooked.com/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://ringandbooked.com/pricing</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://ringandbooked.com/watch-ai-receptionist-demo</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ringandbooked.com/ai-answering-service</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://ringandbooked.com/after-hours-call-answering</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ringandbooked.com/ai-appointment-booking</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ringandbooked.com/ai-receptionist-for-service-businesses</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ringandbooked.com/hvac-answering-service</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://ringandbooked.com/answering-service-for-contractors</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://ringandbooked.com/how-ring-and-booked-works</loc>
@@ -44,13 +56,13 @@
   </url>
   <url>
     <loc>https://ringandbooked.com/resources</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ringandbooked.com/after-hours-call-handling-checklist</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

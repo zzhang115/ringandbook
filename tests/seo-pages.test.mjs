@@ -8,6 +8,8 @@ const publicPages = [
   ['after-hours-call-answering.html', 'https://ringandbooked.com/after-hours-call-answering'],
   ['ai-appointment-booking.html', 'https://ringandbooked.com/ai-appointment-booking'],
   ['ai-receptionist-for-service-businesses.html', 'https://ringandbooked.com/ai-receptionist-for-service-businesses'],
+  ['hvac-answering-service.html', 'https://ringandbooked.com/hvac-answering-service'],
+  ['answering-service-for-contractors.html', 'https://ringandbooked.com/answering-service-for-contractors'],
   ['watch-ai-receptionist-demo.html', 'https://ringandbooked.com/watch-ai-receptionist-demo'],
   ['how-ring-and-booked-works.html', 'https://ringandbooked.com/how-ring-and-booked-works'],
   ['after-hours-call-handling-checklist.html', 'https://ringandbooked.com/after-hours-call-handling-checklist'],
@@ -41,6 +43,12 @@ test('sitemap includes all public landing and resource pages and 404 page is pre
   const sitemap = read('sitemap.xml');
   for (const [, canonical] of publicPages) assert.match(sitemap, new RegExp(`<loc>${canonical}</loc>`));
   assert.match(sitemap, /<loc>https:\/\/ringandbooked\.com\/resources<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/ringandbooked\.com\/pricing<\/loc>/);
+  assert.match(read('pricing.html'), /<link rel="canonical" href="https:\/\/ringandbooked\.com\/pricing">/);
+  assert.match(read('after-hours-call-handling-checklist.html'), /href="\/assets\/resources\/hvac-after-hours-routing-template.txt" download/);
+  assert.ok(fs.existsSync(new URL('../assets/resources/hvac-after-hours-routing-template.txt', import.meta.url)));
+  assert.match(read('watch-ai-receptionist-demo.html'), /src="\/assets\/demos\/calendar-booking-redacted.webp"/);
+  assert.ok(fs.existsSync(new URL('../assets/demos/calendar-booking-redacted.webp', import.meta.url)));
   const notFound = read('404.html');
   assert.match(notFound, /<meta name="robots" content="noindex">/);
   assert.match(notFound, /Page not found/);
@@ -65,6 +73,8 @@ test('homepage, llms files, and resource hub link to the content system', () => 
   assert.match(homepage, /href="\/resources"/);
   assert.match(homepage, /href="\/how-ring-and-booked-works"/);
   assert.match(homepage, /href="\/watch-ai-receptionist-demo"/);
+  assert.match(homepage, /href="\/hvac-answering-service"/);
+  assert.match(homepage, /href="\/answering-service-for-contractors"/);
   for (const path of ['/after-hours-call-handling-checklist', '/service-business-call-forwarding-guide', '/ai-receptionist-onboarding-checklist']) {
     assert.match(homepage, new RegExp(`href="${path}"`));
     assert.match(hub, new RegExp(`href="${path}"`));
@@ -98,7 +108,9 @@ test('business pages link to their practical resources and public pages use cons
     'ai-answering-service.html': ['/ai-receptionist-onboarding-checklist', '/after-hours-call-handling-checklist'],
     'after-hours-call-answering.html': ['/after-hours-call-handling-checklist', '/watch-ai-receptionist-demo'],
     'ai-appointment-booking.html': ['/ai-receptionist-onboarding-checklist', '/watch-ai-receptionist-demo'],
-    'ai-receptionist-for-service-businesses.html': ['/ai-receptionist-onboarding-checklist', '/resources']
+    'ai-receptionist-for-service-businesses.html': ['/ai-receptionist-onboarding-checklist', '/resources'],
+    'hvac-answering-service.html': ['/watch-ai-receptionist-demo', '/answering-service-for-contractors'],
+    'answering-service-for-contractors.html': ['/watch-ai-receptionist-demo', '/hvac-answering-service']
   };
   for (const [file, links] of Object.entries(businessResources)) {
     const html = read(file);

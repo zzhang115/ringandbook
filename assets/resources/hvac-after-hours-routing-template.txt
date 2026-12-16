@@ -1,0 +1,39 @@
+HVAC AFTER-HOURS CALL ROUTING TEMPLATE
+Ring & Booked | https://ringandbooked.com/after-hours-call-handling-checklist#hvac-template
+
+Fill in the bracketed fields before forwarding calls. Store the completed copy
+with your internal operating procedures.
+
+1. COVERAGE
+   Business hours and time zone: [ ]
+   After-hours, weekend, and holiday coverage: [ ]
+   Phone forwarding trigger and destination: [ ]
+   How to turn forwarding off: [ ]
+
+2. COLLECT
+   Required details: caller name, callback number, service address or ZIP,
+   heating or cooling issue, and preferred time.
+   Additional questions your team approves: [ ]
+
+3. BOOK
+   Services that can be booked without review: [ ]
+   Service area: [ ]
+   Calendar and permitted appointment windows: [ ]
+   Requests that should be sent to your team instead: [ ]
+
+4. TRANSFER OR TAKE A MESSAGE
+   Business calls that should reach a person now: [ ]
+   On-call contact and order: [ ]
+   If nobody answers: [ ]
+   Callback owner and promised follow-up window: [ ]
+   Business-approved instruction for an immediate emergency: [ ]
+
+5. TEST BEFORE LAUNCH
+   [ ] Eligible routine maintenance during business hours.
+   [ ] Eligible after-hours repair and the correct calendar slot.
+   [ ] An address outside the service area.
+   [ ] A call that should transfer when the on-call contact does not answer.
+   [ ] A callback note with the right phone number, address, and job details.
+
+Change the approved rules, forwarding, and contact list when your schedule
+or team changes. Keep emergency instructions with the rest of your business procedures.
