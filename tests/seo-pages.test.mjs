@@ -132,3 +132,17 @@ test('Supabase loads after page content but before account initialization', () =
   assert.ok(sdk > body, 'Supabase should not block initial document parsing from the head');
   assert.ok(sdk < initialization, 'Supabase must load before account initialization');
 });
+
+test('HVAC buyer guide is discoverable and links to practical next steps', () => {
+  const url = '/hvac-answering-service-guide';
+  const guide = read('hvac-answering-service-guide.html');
+  assert.equal((guide.match(/<h1\b/gi) || []).length, 1);
+  assert.ok(guide.includes(`<link rel="canonical" href="https://ringandbooked.com${url}">`));
+  assert.ok(read('sitemap.xml').includes(`<loc>https://ringandbooked.com${url}</loc>`));
+  for (const page of ['resources.html', 'hvac-answering-service.html']) {
+    assert.ok(read(page).includes(`href="${url}"`), page);
+  }
+  for (const link of ['/hvac-answering-service', '/pricing#estimate', '/after-hours-call-handling-checklist#hvac-template']) {
+    assert.ok(guide.includes(`href="${link}"`), link);
+  }
+});
