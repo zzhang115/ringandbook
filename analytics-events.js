@@ -10,6 +10,7 @@
     '/', '/pricing', '/ai-answering-service', '/after-hours-call-answering',
     '/ai-appointment-booking', '/ai-receptionist-for-service-businesses',
     '/hvac-answering-service', '/answering-service-for-contractors',
+    '/plumbing-answering-service', '/electrician-answering-service', '/hvac-answering-service-guide',
     '/watch-ai-receptionist-demo', '/after-hours-call-handling-checklist',
     '/how-ring-and-booked-works', '/resources', '/service-business-call-forwarding-guide',
     '/ai-receptionist-onboarding-checklist',

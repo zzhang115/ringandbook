@@ -9,6 +9,8 @@ const publicPages = [
   ['ai-appointment-booking.html', 'https://ringandbooked.com/ai-appointment-booking'],
   ['ai-receptionist-for-service-businesses.html', 'https://ringandbooked.com/ai-receptionist-for-service-businesses'],
   ['hvac-answering-service.html', 'https://ringandbooked.com/hvac-answering-service'],
+  ['plumbing-answering-service.html', 'https://ringandbooked.com/plumbing-answering-service'],
+  ['electrician-answering-service.html', 'https://ringandbooked.com/electrician-answering-service'],
   ['answering-service-for-contractors.html', 'https://ringandbooked.com/answering-service-for-contractors'],
   ['watch-ai-receptionist-demo.html', 'https://ringandbooked.com/watch-ai-receptionist-demo'],
   ['how-ring-and-booked-works.html', 'https://ringandbooked.com/how-ring-and-booked-works'],
@@ -74,6 +76,11 @@ test('homepage, llms files, and resource hub link to the content system', () => 
   assert.match(homepage, /href="\/how-ring-and-booked-works"/);
   assert.match(homepage, /href="\/watch-ai-receptionist-demo"/);
   assert.match(homepage, /href="\/hvac-answering-service"/);
+  for (const path of ['/plumbing-answering-service', '/electrician-answering-service']) {
+    assert.ok(homepage.includes(`href="${path}"`));
+    assert.ok(hub.includes(`href="${path}"`));
+    assert.ok(read('analytics-events.js').includes(`'${path}'`));
+  }
   assert.match(homepage, /href="\/answering-service-for-contractors"/);
   for (const path of ['/after-hours-call-handling-checklist', '/service-business-call-forwarding-guide', '/ai-receptionist-onboarding-checklist']) {
     assert.match(homepage, new RegExp(`href="${path}"`));
