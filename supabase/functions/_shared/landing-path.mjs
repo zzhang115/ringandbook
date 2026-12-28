@@ -3,9 +3,11 @@ const PUBLIC_PATHS = new Set([
   '/', '/pricing', '/ai-answering-service', '/after-hours-call-answering',
   '/ai-appointment-booking', '/ai-receptionist-for-service-businesses',
   '/hvac-answering-service', '/answering-service-for-contractors',
-  '/watch-ai-receptionist-demo', '/after-hours-call-handling-checklist',
+  '/watch-ai-receptionist-demo', '/watch-ai-receptionist-overview', '/after-hours-call-handling-checklist',
   '/how-ring-and-booked-works', '/resources', '/service-business-call-forwarding-guide',
   '/ai-receptionist-onboarding-checklist',
+  '/overflow-call-answering', '/receptionist-phone-script-examples',
+  '/plumbing-answering-service', '/electrician-answering-service', '/hvac-answering-service-guide',
 ]);
 
 /**

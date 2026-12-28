@@ -11,9 +11,10 @@
     '/ai-appointment-booking', '/ai-receptionist-for-service-businesses',
     '/hvac-answering-service', '/answering-service-for-contractors',
     '/plumbing-answering-service', '/electrician-answering-service', '/hvac-answering-service-guide',
-    '/watch-ai-receptionist-demo', '/after-hours-call-handling-checklist',
+    '/watch-ai-receptionist-demo', '/watch-ai-receptionist-overview', '/after-hours-call-handling-checklist',
     '/how-ring-and-booked-works', '/resources', '/service-business-call-forwarding-guide',
     '/ai-receptionist-onboarding-checklist',
+    '/overflow-call-answering', '/receptionist-phone-script-examples',
   ]);
 
   function hasAnalyticsConsent() {
@@ -89,7 +90,7 @@
       window.rabTrackEvent('select_plan', { plan: target.dataset.plan, cta_location: location });
     } else if (href?.pathname === '/onboarding' || href?.pathname === '/onboarding.html') {
       window.rabTrackEvent('start_setup_click', { cta_location: location });
-    } else if (href?.pathname === '/watch-ai-receptionist-demo') {
+    } else if (href?.pathname === '/watch-ai-receptionist-demo' || href?.pathname === '/watch-ai-receptionist-overview') {
       window.rabTrackEvent('watch_demo_click', { cta_location: location });
     }
   });

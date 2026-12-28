@@ -42,3 +42,10 @@
 - [Privacy Policy](https://ringandbooked.com/privacy)
 - [Terms of Service](https://ringandbooked.com/terms)
 - [Cancellation & Refund Policy](https://ringandbooked.com/refund-policy)
+
+## Busy-call coverage and phone scripts
+
+- [Overflow call answering](https://ringandbooked.com/overflow-call-answering): AI answering for busy or unanswered calls; forwarding depends on the phone provider.
+- [Receptionist phone script examples](https://ringandbooked.com/receptionist-phone-script-examples): Adaptable greetings, booking questions, message-taking prompts, and transfer fallbacks.
+
+- [32-second business overview](https://ringandbooked.com/watch-ai-receptionist-overview): Stop Losing Jobs to Missed Calls, a short introduction distinct from the full appointment-booking call demo.

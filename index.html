@@ -29,6 +29,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
   <script src="/analytics-events.js" defer></script>
+  <script src="/demo-videos.js" defer></script>
+  <link rel="stylesheet" href="/demo-videos.css">
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       emailjs.init('8Me5zJ1pZR4aqhRVa');
@@ -94,6 +96,8 @@
     }
   }
   </script>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Stop Losing Jobs to Missed Calls", "description": "A short Ring & Booked overview introducing AI phone answering and eligible appointment booking while a service business is busy or closed.", "thumbnailUrl": "https://i.ytimg.com/vi/I3uVDvsrRqM/maxresdefault.jpg", "uploadDate": "2026-12-27T20:35:33-08:00", "duration": "PT32S", "embedUrl": "https://www.youtube-nocookie.com/embed/I3uVDvsrRqM", "mainEntityOfPage": "https://ringandbooked.com/watch-ai-receptionist-overview", "publisher": {"@type": "Organization", "name": "Ring & Booked", "url": "https://ringandbooked.com/"}}</script>
 
   <!-- Structured data: FAQPage -->
   <script type="application/ld+json">
@@ -217,13 +221,27 @@
     .call-demo { width: min(100%, 272px); margin: 0 auto; }
     .demo-video { position: relative; background: #172e49; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; box-shadow: 0 16px 40px rgba(25,45,69,.14); }
     .demo-video iframe, .demo-cover { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .demo-cover { display: flex; flex-direction: column; justify-content: end; gap: 7px; padding: 20px; color: white; text-decoration: none; background: linear-gradient(0deg, #0d1f35 2%, rgba(13,31,53,.72) 25%, transparent 65%), url('https://i.ytimg.com/vi/4eVvqsl6CsI/hqdefault.jpg') center / cover; }
+    .demo-cover { display: flex; flex-direction: column; justify-content: end; gap: 7px; padding: 20px; color: white; text-decoration: none; background: linear-gradient(0deg, #0d1f35 2%, rgba(13,31,53,.72) 25%, transparent 65%), url('/assets/demos/booking-call-cover.webp') center / cover; }
     .demo-cover:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
     .demo-play { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 5px; padding-left: 2px; color: #17355a; background: white; border-radius: 50%; }
     .demo-title { font-size: 1.4rem; font-weight: 750; line-height: 1.2; }
     .demo-guide { display: inline-block; margin-top: 10px; }
     section[id], #demo { scroll-margin-top: 86px; }
 
+    .hero h1 { max-width: 19ch; }
+    .hero h1 span { display: block; }
+    .solutions-layout, .outcome-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+    .solutions-section .section-sub, .booking-outcome .section-sub { margin-bottom: 22px; }
+    .solution-list a { display: grid; grid-template-columns: 24px 1fr 18px; gap: 14px; padding: 22px 0; text-decoration: none; border-top: 1px solid var(--border); color: var(--text); }
+    .solution-list a:last-child { border-bottom: 1px solid var(--border); }
+    .solution-list strong { display: block; margin-bottom: 5px; font-size: 1.1rem; }
+    .solution-list span span, .solution-number { color: var(--muted); font-size: .95rem; }
+    .solution-list a:hover strong { color: var(--accent); }
+    .booking-outcome { background: var(--bg2); }
+    .outcome-layout figure { margin: 0; align-self: center; }
+    .outcome-layout img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
+    .outcome-layout figcaption { margin-top: 10px; color: var(--muted); font-size: .85rem; }
+    @media (max-width: 760px) { .solutions-layout, .outcome-layout { grid-template-columns: 1fr; gap: 24px; } }
     /* SECTION COMMON */
     section { padding: 90px 40px; }
     .section-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
@@ -442,7 +460,7 @@
       body > nav { position: static; flex-wrap: wrap; gap: 10px; }
       body > nav .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 6px; border-top: 1px solid var(--border); }
       body > nav .nav-links a { display: block; padding-top: 8px; }
-      .nav-links li:nth-child(3), .nav-links li:nth-child(6) { display: none; }
+      body > nav .nav-links a { font-size: .82rem; }
       .hero-layout { grid-template-columns: 1fr; gap: 30px; }
       .call-demo { width: min(100%, 285px); }
       section[id], #demo { scroll-margin-top: 12px; }
@@ -467,9 +485,8 @@
 <nav>
   <div class="logo">Ring &amp; <span>Booked</span></div>
   <ul class="nav-links">
-    <li><a href="#how-it-works">How It Works</a></li>
-    <li><a href="#service-scenarios">Industries</a></li>
-    <li><a href="#features">Features</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#how-it-works">How it works</a></li>
     <li><a href="#resources">Resources</a></li>
     <li><a href="/pricing">Pricing</a></li>
     <li><a href="#faq">FAQ</a></li>
@@ -488,24 +505,118 @@
   <div class="container hero-layout">
     <div>
       <p class="section-label">24/7 business phone answering</p>
-      <h1>An AI phone receptionist that books while you work</h1>
-      <p class="hero-sub">Ring &amp; Booked is an AI phone receptionist for your business. It answers questions, books open times on your calendar, and takes messages for your team, even after hours.</p>
+      <h1><span>Missed calls.</span> <span>Missed bookings.</span> <span>Lost business.</span></h1>
+      <p class="hero-sub">When you’re busy or closed, Ring &amp; Booked’s AI receptionist answers your calls, handles questions, and books appointments—so potential customers don’t have to call someone else. Keep your number. We handle setup and testing.</p>
       <div class="hero-btns">
-        <a href="/onboarding.html" class="btn-primary">Start 7-Day Free Trial</a>
+        <a href="/watch-ai-receptionist-overview" class="btn-primary" data-video-target="overview-video" data-track-location="homepage_hero">Watch the 32-second overview</a>
         <a href="/pricing" class="price-link">See pricing</a>
       </div>
-      <p class="hero-note">Your trial starts when your phone service goes live.</p>
+      <p class="hero-note">From $89/month · 250 minutes included · Setup and testing included.<br>Your 7-day trial starts when your phone service goes live.</p>
     </div>
-    <figure class="call-demo" id="demo">
-      <div class="demo-video">
-        <a class="demo-cover" href="/watch-ai-receptionist-demo" aria-label="Play the after-hours booking demo, 2 minutes 3 seconds">
-          <span class="demo-play" aria-hidden="true">▶</span>
-          <span class="demo-title">Watch a call turn into a booking</span>
-          <span>Video demo · 2:03</span>
-        </a>
-      </div>
-      <figcaption><a class="demo-guide" href="/watch-ai-receptionist-demo">Read the demo walkthrough →</a></figcaption>
+    <figure class="overview-demo">
+      <div class="video-frame" id="overview-video"><a class="video-cover" href="/watch-ai-receptionist-overview" data-video-target="overview-video" data-video-id="I3uVDvsrRqM" aria-label="Play Business overview · 0:32"><img src="/assets/demos/missed-calls-overview.webp" width="960" height="540" loading="eager" fetchpriority="high" alt=""><span class="video-play" aria-hidden="true">▶</span><span class="video-caption">Business overview · 0:32</span></a></div>
+      <figcaption><strong>Start here: why missed calls matter.</strong><span>A short introduction to Ring &amp; Booked.</span><a class="demo-guide" href="#demo">Then watch the full booking call ↓</a></figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- SERVICE SOLUTIONS -->
+<section id="solutions" class="solutions-section">
+  <div class="container solutions-layout">
+    <div><p class="section-label">Cover the calls you’re missing</p><h2>Busy with a customer? Closed for the day? Keep the next call covered.</h2><p class="section-sub">You choose when calls reach the receptionist. It can answer approved questions, take a useful message, or book an eligible appointment.</p><a class="price-link" href="#service-scenarios">See business examples →</a></div>
+    <div class="solution-list">
+      <a href="/after-hours-call-answering"><span class="solution-number">01</span><span><strong>After-hours answering</strong><span>Answer calls on nights and weekends, even when your office is closed.</span></span><span aria-hidden="true">↗</span></a>
+      <a href="/overflow-call-answering"><span class="solution-number">02</span><span><strong>When your team can’t pick up</strong><span>Keep answering first. Forward busy or unanswered calls when your phone provider supports it.</span></span><span aria-hidden="true">↗</span></a>
+      <a href="/ai-appointment-booking"><span class="solution-number">03</span><span><strong>Appointment booking by phone</strong><span>Offer approved times in Cal.com, confirm the details, and put the appointment in your calendar.</span></span><span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+<section class="booking-outcome" id="demo">
+  <div class="container">
+    <div class="demo-section-heading"><p class="section-label">The full call demo · 2:03</p><h2>Hear the conversation. See the appointment.</h2><p class="section-sub">The short overview explains the service. This illustrative call shows the questions, available times, and booking confirmation.</p></div>
+    <div class="call-proof-layout">
+      <figure class="full-call-demo"><div class="video-frame portrait" id="booking-call-video"><a class="video-cover" href="/watch-ai-receptionist-demo" data-video-target="booking-call-video" data-video-id="4eVvqsl6CsI" aria-label="Play Appointment booking call · 2:03"><img src="/assets/demos/booking-call-cover.webp" width="480" height="360" loading="lazy" alt=""><span class="video-play" aria-hidden="true">▶</span><span class="video-caption">Appointment booking call · 2:03</span></a></div><figcaption><a class="demo-guide" href="/watch-ai-receptionist-demo">Open the full demo walkthrough →</a></figcaption></figure>
+      <div id="booking-result"><h3>A caller needs a visit. You receive a booking.</h3><p>In the illustrative demo, the receptionist collects the repair request, checks availability, and confirms a time with the caller. The appointment appears in the connected calendar.</p><figure class="calendar-result"><img src="/assets/demos/calendar-booking-redacted.webp" width="562" height="298" loading="lazy" alt="Redacted calendar frame from the illustrative demo showing the appointment booked during the call"><figcaption>Calendar frame from the demonstration. Identifying details are redacted.</figcaption></figure><a class="price-link" href="/watch-ai-receptionist-demo#demo-booking-result">Read the call transcript and booking details →</a><p class="hero-note">Example workflow, not a customer testimonial. Appointments follow your approved services and availability.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--bg2)">
+  <div class="container" style="text-align:center">
+    <div class="section-label">Pricing</div>
+    <h2>Pricing that scales with your call volume</h2>
+    <p class="section-sub" style="margin:0 auto">From $89/month for 250 minutes. Setup and testing are included. Need urgent-call transfers? Choose Growth. Extra minutes are $0.35 on either plan.</p>
+
+    <p><a class="price-link" href="/pricing">Estimate your monthly cost</a></p>
+    <div class="pricing-toggle">
+      <span class="toggle-label active" data-period="monthly">Monthly</span>
+      <button class="toggle-switch" id="billing-toggle" role="switch" aria-checked="false" onclick="toggleBilling()" aria-label="Toggle annual billing">
+        <span class="toggle-knob"></span>
+      </button>
+      <span class="toggle-label" data-period="annually">Annually <span class="toggle-save">Get 1 month free</span></span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">
+          <span class="price-monthly">$89<span>/mo</span></span>
+          <span class="price-annually">$82<span>/mo</span></span>
+        </div>
+        <div class="plan-price-note price-annually">Billed $979/year</div>
+        <div class="plan-desc">For solo operators and small shops just getting started.</div>
+        <ul class="plan-features">
+          <li>250 minutes included/month</li>
+          <li>1 phone number forwarded</li>
+          <li>Multi-language support, configured for your callers</li>
+          <li>Cal.com appointment booking</li>
+          <li>Daily call summary</li>
+          <li>Call recording &amp; transcript</li>
+          <li class="dim">Language preferences configured during setup</li>
+          <li class="dim">No urgent escalation</li>
+        </ul>
+        <div class="plan-overage">$0.35/min after included minutes</div>
+        <a href="#" class="plan-btn outline" data-plan="starter">Start Starter</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="featured-badge">Most Popular</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-price">
+          <span class="price-monthly">$189<span>/mo</span></span>
+          <span class="price-annually">$173<span>/mo</span></span>
+        </div>
+        <div class="plan-price-note price-annually">Billed $2,079/year</div>
+        <div class="plan-desc">For established businesses that can't afford to miss a call.</div>
+        <ul class="plan-features">
+          <li>700 minutes included/month</li>
+          <li>1 phone number forwarded</li>
+          <li>Multi-language support, configured for your callers</li>
+          <li>Cal.com appointment booking</li>
+          <li>Urgent escalation transfer</li>
+          <li>Read-back confirmation</li>
+          <li>Call recording, transcript &amp; summary</li>
+          <li>Slack / SMS notification per booking</li>
+        </ul>
+        <div class="plan-overage">$0.35/min after included minutes</div>
+        <a href="#" class="plan-btn fill" data-plan="growth">Start Growth</a>
+      </div>
+      <div class="pricing-card">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">Custom</div>
+        <div class="plan-desc">For multi-location businesses or franchise groups.</div>
+        <ul class="plan-features">
+          <li>Custom minute allotment, scaled to your call volume</li>
+          <li>Multiple numbers / locations</li>
+          <li>Full multilingual support, configured and tested for your markets</li>
+          <li>Dedicated account manager</li>
+          <li>SLA &amp; uptime guarantee</li>
+          <li>White-label available</li>
+        </ul>
+        <div class="plan-overage">Custom overage rate in your contract</div>
+        <a href="#contact" class="plan-btn outline">Contact Sales</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -586,85 +697,6 @@
   </div>
 </section>
 
-<!-- PRICING -->
-<section id="pricing" style="background:var(--bg2)">
-  <div class="container" style="text-align:center">
-    <div class="section-label">Pricing</div>
-    <h2>Pricing that scales with your call volume</h2>
-    <p class="section-sub" style="margin:0 auto">Every plan is set up and tested for you, and starts with a 7-day free trial. Clear included minutes, transparent overage pricing, cancel anytime.</p>
-
-    <p><a class="price-link" href="/pricing">Estimate your monthly cost</a></p>
-    <div class="pricing-toggle">
-      <span class="toggle-label active" data-period="monthly">Monthly</span>
-      <button class="toggle-switch" id="billing-toggle" role="switch" aria-checked="false" onclick="toggleBilling()" aria-label="Toggle annual billing">
-        <span class="toggle-knob"></span>
-      </button>
-      <span class="toggle-label" data-period="annually">Annually <span class="toggle-save">Get 1 month free</span></span>
-    </div>
-
-    <div class="pricing-grid">
-      <div class="pricing-card">
-        <div class="plan-name">Starter</div>
-        <div class="plan-price">
-          <span class="price-monthly">$89<span>/mo</span></span>
-          <span class="price-annually">$82<span>/mo</span></span>
-        </div>
-        <div class="plan-price-note price-annually">Billed $979/year</div>
-        <div class="plan-desc">For solo operators and small shops just getting started.</div>
-        <ul class="plan-features">
-          <li>250 minutes included/month</li>
-          <li>1 phone number forwarded</li>
-          <li>Multi-language support, configured for your callers</li>
-          <li>Cal.com appointment booking</li>
-          <li>Daily call summary</li>
-          <li>Call recording &amp; transcript</li>
-          <li class="dim">Language preferences configured during setup</li>
-          <li class="dim">No urgent escalation</li>
-        </ul>
-        <div class="plan-overage">$0.35/min after included minutes</div>
-        <a href="#" class="plan-btn outline" data-plan="starter">Start Starter</a>
-      </div>
-      <div class="pricing-card featured">
-        <div class="featured-badge">Most Popular</div>
-        <div class="plan-name">Growth</div>
-        <div class="plan-price">
-          <span class="price-monthly">$189<span>/mo</span></span>
-          <span class="price-annually">$173<span>/mo</span></span>
-        </div>
-        <div class="plan-price-note price-annually">Billed $2,079/year</div>
-        <div class="plan-desc">For established businesses that can't afford to miss a call.</div>
-        <ul class="plan-features">
-          <li>700 minutes included/month</li>
-          <li>1 phone number forwarded</li>
-          <li>Multi-language support, configured for your callers</li>
-          <li>Cal.com appointment booking</li>
-          <li>Urgent escalation transfer</li>
-          <li>Read-back confirmation</li>
-          <li>Call recording, transcript &amp; summary</li>
-          <li>Slack / SMS notification per booking</li>
-        </ul>
-        <div class="plan-overage">$0.35/min after included minutes</div>
-        <a href="#" class="plan-btn fill" data-plan="growth">Start Growth</a>
-      </div>
-      <div class="pricing-card">
-        <div class="plan-name">Enterprise</div>
-        <div class="plan-price">Custom</div>
-        <div class="plan-desc">For multi-location businesses or franchise groups.</div>
-        <ul class="plan-features">
-          <li>Custom minute allotment, scaled to your call volume</li>
-          <li>Multiple numbers / locations</li>
-          <li>Full multilingual support, configured and tested for your markets</li>
-          <li>Dedicated account manager</li>
-          <li>SLA &amp; uptime guarantee</li>
-          <li>White-label available</li>
-        </ul>
-        <div class="plan-overage">Custom overage rate in your contract</div>
-        <a href="#contact" class="plan-btn outline">Contact Sales</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- RESOURCES -->
 <section class="resources-section" id="resources">
   <div class="container">
@@ -679,7 +711,8 @@
         <a href="/how-ring-and-booked-works"><strong>01</strong><span>How Ring &amp; Booked works</span><em aria-hidden="true">→</em></a>
         <a href="/after-hours-call-handling-checklist"><strong>02</strong><span>After-hours call handling</span><em aria-hidden="true">→</em></a>
         <a href="/service-business-call-forwarding-guide"><strong>03</strong><span>Call forwarding guide</span><em aria-hidden="true">→</em></a>
-        <a href="/resources"><strong>04</strong><span>Browse every resource</span><em aria-hidden="true">→</em></a>
+        <a href="/receptionist-phone-script-examples"><strong>04</strong><span>Receptionist phone script examples</span><em aria-hidden="true">→</em></a>
+        <a href="/resources"><strong>05</strong><span>Browse every resource</span><em aria-hidden="true">→</em></a>
       </nav>
     </div>
   </div>
@@ -812,7 +845,8 @@
   <p style="margin-top:8px">A configured receptionist that books, not just answers.</p>
   <p style="margin-top:12px">Questions? <a href="mailto:support@otterbeacon.com" class="email-link">support@otterbeacon.com</a></p>
   <p style="margin-top:8px"><a href="https://www.facebook.com/profile.php?id=61595981696741" class="email-link" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.instagram.com/otterbeacon/" class="email-link" target="_blank" rel="noopener noreferrer">Instagram</a></p>
-  <p class="footer-legal"><a href="/ai-answering-service">AI Answering Service</a><a href="/after-hours-call-answering">After-hours Call Answering</a><a href="/ai-appointment-booking">AI Appointment Booking</a><a href="/ai-receptionist-for-service-businesses">Service Business AI Receptionist</a><a href="/how-ring-and-booked-works">How Ring &amp; Booked Works</a><a href="/resources">Resources</a></p>
+  <p class="footer-legal"><a href="/ai-answering-service">AI Answering Service</a><a href="/after-hours-call-answering">After-hours Call Answering</a>
+      <a href="/overflow-call-answering">Overflow Call Answering</a><a href="/ai-appointment-booking">AI Appointment Booking</a><a href="/ai-receptionist-for-service-businesses">Service Business AI Receptionist</a><a href="/how-ring-and-booked-works">How Ring &amp; Booked Works</a><a href="/resources">Resources</a></p>
   <p class="footer-legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/refund-policy">Cancellation &amp; Refunds</a><button class="text-button" id="privacy-choices" type="button">Privacy choices</button></p>
   <p style="margin-top:12px">© 2026 Ring & Booked. Built for service businesses.</p>
 </footer>
@@ -898,48 +932,6 @@ function showPrivacyChoices() { document.getElementById('privacy-banner').hidden
 const savedPrivacyChoice = localStorage.getItem(PRIVACY_CONSENT_KEY);
 if (savedPrivacyChoice === 'accepted') { window.rabEnableOptionalAnalytics?.(); loadSupportChat(); }
 else if (!savedPrivacyChoice) { showPrivacyChoices(); }
-
-// The privacy-enhanced YouTube player reports state through its official IFrame
-// API. The large custom play cue is only for the unplayed preview.
-function initialiseDemoVideoPlayer() {
-  const iframe = document.getElementById('demo-video-player');
-  if (!iframe || !window.YT?.Player) return;
-  let trackedStart = false;
-  new window.YT.Player(iframe.id, {
-    events: {
-      onStateChange(event) {
-        if (event.data === window.YT.PlayerState.PLAYING) {
-          if (!trackedStart) {
-            trackedStart = true;
-            trackEvent('video_start', { video_title: 'after_hours_ai_receptionist_demo', video_location: 'homepage' });
-          }
-        }
-      }
-    }
-  });
-}
-function loadDemoVideoApi() {
-  if (window.YT?.Player) { initialiseDemoVideoPlayer(); return; }
-  const priorReady = window.onYouTubeIframeAPIReady;
-  window.onYouTubeIframeAPIReady = () => { priorReady?.(); initialiseDemoVideoPlayer(); };
-  const api = document.createElement('script');
-  api.src = 'https://www.youtube.com/iframe_api'; api.async = true;
-  document.head.append(api);
-}
-const demoCover = document.querySelector('.demo-cover');
-demoCover.addEventListener('click', event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const player = document.createElement('iframe');
-  player.id = 'demo-video-player';
-  player.title = 'After-hours appointment booking demo';
-  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  player.referrerPolicy = 'strict-origin-when-cross-origin';
-  player.src = 'https://www.youtube-nocookie.com/embed/4eVvqsl6CsI?autoplay=1&enablejsapi=1&playsinline=1';
-  demoCover.replaceWith(player);
-  player.focus();
-  loadDemoVideoApi();
-});
 
 // Analytics events contain no form values or other personally identifiable information.
 document.querySelectorAll('a[href="#contact"]').forEach(link => {

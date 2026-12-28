@@ -4,6 +4,9 @@ import fs from 'node:fs';
 
 const read = name => fs.readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
 const publicPages = [
+  ['watch-ai-receptionist-overview.html', 'https://ringandbooked.com/watch-ai-receptionist-overview'],
+  ['overflow-call-answering.html', 'https://ringandbooked.com/overflow-call-answering'],
+  ['receptionist-phone-script-examples.html', 'https://ringandbooked.com/receptionist-phone-script-examples'],
   ['ai-answering-service.html', 'https://ringandbooked.com/ai-answering-service'],
   ['after-hours-call-answering.html', 'https://ringandbooked.com/after-hours-call-answering'],
   ['ai-appointment-booking.html', 'https://ringandbooked.com/ai-appointment-booking'],
@@ -100,9 +103,10 @@ test('homepage presents original service-call scenarios and outcome-focused copy
   }
   assert.doesNotMatch(homepage, /Most small businesses lose 30–40% of bookings/);
   assert.doesNotMatch(homepage, /AI response time/);
-  assert.match(homepage, /AI phone receptionist for your business/);
-  assert.match(homepage, /class="demo-cover" href="\/watch-ai-receptionist-demo"/);
-  const sections = ['call-flow', 'demo', 'how-it-works', 'service-scenarios', 'pricing'];
+  assert.match(homepage, /Missed calls\./);
+  assert.match(homepage, /Ring &amp; Booked’s AI receptionist answers your calls/);
+  assert.match(homepage, /class="video-cover" href="\/watch-ai-receptionist-demo"/);
+  const sections = ['call-flow', 'overview-video', 'solutions', 'demo', 'booking-result', 'pricing', 'how-it-works', 'service-scenarios'];
   for (const [index, id] of sections.entries()) {
     const position = homepage.indexOf(`id="${id}"`);
     assert.ok(position >= 0, `missing ${id}`);
@@ -128,7 +132,9 @@ test('business pages link to their practical resources and public pages use cons
   const tracking = read('analytics-events.js');
   for (const event of ['start_setup_click', 'watch_demo_click', 'select_plan']) assert.match(tracking, new RegExp(event));
   const homepage = read('index.html');
-  for (const event of ['video_start', 'begin_checkout', 'generate_lead', 'sign_up']) assert.match(homepage, new RegExp(event));
+  for (const event of ['begin_checkout', 'generate_lead', 'sign_up']) assert.match(homepage, new RegExp(event));
+  assert.match(homepage, /src="\/demo-videos\.js"/);
+  assert.match(read('demo-videos.js'), /video_start/);
 });
 
 test('Supabase loads after page content but before account initialization', () => {
@@ -152,4 +158,39 @@ test('HVAC buyer guide is discoverable and links to practical next steps', () =>
   for (const link of ['/hvac-answering-service', '/pricing#estimate', '/after-hours-call-handling-checklist#hvac-template']) {
     assert.ok(guide.includes(`href="${link}"`), link);
   }
+});
+
+
+test('sitemap and landing attribution agree on every public route', async () => {
+  const { marketingLandingMetadata } = await import('../supabase/functions/_shared/landing-path.mjs');
+  const sitemap = read('sitemap.xml');
+  const analytics = read('analytics-events.js');
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  assert.equal(new Set(urls).size, urls.length);
+  for (const url of urls) {
+    const path = new URL(url).pathname;
+    assert.deepEqual(marketingLandingMetadata(path), { rab_landing_path: path });
+    assert.ok(analytics.includes(`'${path}'`), `${path} should support consented landing attribution`);
+    const html = read(path === '/' ? 'index.html' : `${path.slice(1)}.html`);
+    assert.doesNotMatch(html, /<meta[^>]+name="(?:robots|googlebot)"[^>]+content="[^"]*noindex/i);
+  }
+  for (const path of ['/account', '/privacy', '/terms', '/refund-policy', '/onboarding', '/reset-password']) {
+    assert.ok(!urls.includes(`https://ringandbooked.com${path}`));
+    assert.match(read(`${path.slice(1)}.html`), /noindex/);
+  }
+});
+
+
+test('two homepage videos have distinct destinations and load players only after a click', () => {
+  const html = read('index.html');
+  assert.doesNotMatch(html, /<iframe[^>]+src="https:\/\/www.youtube/);
+  for (const [id, route, duration] of [['I3uVDvsrRqM', '/watch-ai-receptionist-overview', 'PT32S'], ['4eVvqsl6CsI', '/watch-ai-receptionist-demo', 'PT2M3S']]) {
+    assert.ok(html.includes(`data-video-id="${id}"`));
+    assert.ok(html.includes(`href="${route}"`));
+    const schemas = [...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)].map(m => JSON.parse(m[1]));
+    assert.ok(schemas.some(s => s['@type'] === 'VideoObject' && s.duration === duration && s.embedUrl.endsWith(id)));
+  }
+  const script = read('demo-videos.js');
+  assert.ok(script.includes('www.youtube-nocookie.com'));
+  assert.ok(script.includes("window.rabTrackEvent?.('video_start'"));
 });

@@ -114,3 +114,17 @@ a { color: var(--accent); }
   .routing-table th, .routing-table td { padding: 10px; }
   .cta { padding: 58px 18px; }
 }
+
+/* Service explanations, templates and pricing examples. */
+.editorial-list { margin: 0; max-width: 850px; }
+.editorial-list > div { display: grid; grid-template-columns: minmax(150px, .65fr) 1.5fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--border); }
+.editorial-list > div:last-child { border-bottom: 1px solid var(--border); }
+.editorial-list dt { font-weight: 750; }
+.editorial-list dd { margin: 0; color: var(--muted); }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+.estimate-recommendation { max-width: 800px; padding: 16px 20px; border-left: 4px solid var(--green); background: #edf7ef; font-weight: 650; }
+.script-example { max-width: 840px; margin: 0; padding: 22px 26px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; }
+.script-example p { margin: 0 0 12px; }
+.script-example p:last-child { margin-bottom: 0; }
+.resource-jump { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 24px 0 0; }
+@media (max-width: 720px) { .editorial-list > div { grid-template-columns: 1fr; gap: 7px; } .script-example { padding: 18px; } .estimate-form label { width: 100%; } }

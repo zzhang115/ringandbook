@@ -63,3 +63,18 @@ test('marketing attribution excludes private paths and untrusted URL data', asyn
     assert.deepEqual(marketingLandingMetadata(path), {});
   }
 });
+
+
+test('calculator recommendation changes at the actual monthly break-even point', async () => {
+  const { estimateMonthlyCost, comparePlanCosts } = await import('../pricing-estimate.mjs');
+  for (const [minutes, expected] of [[0, 'starter'], [150, 'starter'], [400, 'starter'], [535, 'starter'], [536, 'growth'], [700, 'growth'], [800, 'growth']]) {
+    const starter = selectPlan('starter', 'monthly');
+    const growth = selectPlan('growth', 'monthly');
+    const a = estimateMonthlyCost(minutes, 1, starter.minutes, starter.amount, 35);
+    const b = estimateMonthlyCost(minutes, 1, growth.minutes, growth.amount, 35);
+    assert.equal(comparePlanCosts(a.totalCents, b.totalCents), expected, `${minutes} minutes`);
+  }
+  assert.equal(comparePlanCosts(100, 100), 'equal');
+  assert.throws(() => estimateMonthlyCost(NaN, 4, 250, 8900, 35), RangeError);
+  assert.throws(() => estimateMonthlyCost(100, Infinity, 250, 8900, 35), RangeError);
+});
