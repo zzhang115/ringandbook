@@ -194,3 +194,16 @@ test('two homepage videos have distinct destinations and load players only after
   assert.ok(script.includes('www.youtube-nocookie.com'));
   assert.ok(script.includes("window.rabTrackEvent?.('video_start'"));
 });
+
+
+test('booking preview is clearly illustrative and original evidence remains available', () => {
+  const image = '/assets/demos/calendar-booking-preview.webp';
+  assert.ok(fs.existsSync(new URL(`..${image}`, import.meta.url)));
+  for (const file of ['index.html', 'watch-ai-receptionist-demo.html']) {
+    const html = read(file);
+    assert.ok(html.includes(`src="${image}"`));
+    assert.match(html, /Illustrative (?:booking )?preview/);
+    assert.ok(html.includes('width="1536" height="1024"'));
+  }
+  assert.ok(read('watch-ai-receptionist-demo.html').includes('<summary>View the original redacted calendar frame</summary>'));
+});

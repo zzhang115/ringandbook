@@ -30,7 +30,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
   <script src="/analytics-events.js" defer></script>
   <script src="/demo-videos.js" defer></script>
-  <link rel="stylesheet" href="/demo-videos.css">
+  <link rel="stylesheet" href="/demo-videos.css?v=2">
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       emailjs.init('8Me5zJ1pZR4aqhRVa');
@@ -531,13 +531,29 @@
     </div>
   </div>
 </section>
-<section class="booking-outcome" id="demo">
+<section class="booking-outcome" id="demo" aria-labelledby="call-demo-title">
   <div class="container">
-    <div class="demo-section-heading"><p class="section-label">The full call demo · 2:03</p><h2>Hear the conversation. See the appointment.</h2><p class="section-sub">The short overview explains the service. This illustrative call shows the questions, available times, and booking confirmation.</p></div>
-    <div class="call-proof-layout">
-      <figure class="full-call-demo"><div class="video-frame portrait" id="booking-call-video"><a class="video-cover" href="/watch-ai-receptionist-demo" data-video-target="booking-call-video" data-video-id="4eVvqsl6CsI" aria-label="Play Appointment booking call · 2:03"><img src="/assets/demos/booking-call-cover.webp" width="480" height="360" loading="lazy" alt=""><span class="video-play" aria-hidden="true">▶</span><span class="video-caption">Appointment booking call · 2:03</span></a></div><figcaption><a class="demo-guide" href="/watch-ai-receptionist-demo">Open the full demo walkthrough →</a></figcaption></figure>
-      <div id="booking-result"><h3>A caller needs a visit. You receive a booking.</h3><p>In the illustrative demo, the receptionist collects the repair request, checks availability, and confirms a time with the caller. The appointment appears in the connected calendar.</p><figure class="calendar-result"><img src="/assets/demos/calendar-booking-redacted.webp" width="562" height="298" loading="lazy" alt="Redacted calendar frame from the illustrative demo showing the appointment booked during the call"><figcaption>Calendar frame from the demonstration. Identifying details are redacted.</figcaption></figure><a class="price-link" href="/watch-ai-receptionist-demo#demo-booking-result">Read the call transcript and booking details →</a><p class="hero-note">Example workflow, not a customer testimonial. Appointments follow your approved services and availability.</p></div>
+    <div class="demo-section-heading">
+      <p class="section-label">See it in action</p>
+      <h2 id="call-demo-title">From phone call to booked visit.</h2>
+      <p class="section-sub">Watch the receptionist take a plumbing call, check available times, and confirm the appointment.</p>
     </div>
+    <div class="call-proof-panel">
+      <div class="call-proof-layout">
+        <figure class="full-call-demo">
+          <div class="proof-label"><span class="proof-step">01</span><span>The conversation <small>2:03 demo</small></span></div>
+          <div class="video-frame portrait" id="booking-call-video"><a class="video-cover" href="/watch-ai-receptionist-demo" data-video-target="booking-call-video" data-video-id="4eVvqsl6CsI" aria-label="Play the full appointment booking call, 2 minutes 3 seconds"><img src="/assets/demos/booking-call-cover.webp" width="480" height="360" loading="lazy" alt=""><span class="video-play" aria-hidden="true">▶</span><span class="video-caption">Watch the booking call · 2:03</span></a></div>
+          <figcaption><a class="demo-guide" href="/watch-ai-receptionist-demo">Open the full demo →</a></figcaption>
+        </figure>
+        <figure class="calendar-result" id="booking-result">
+          <div class="proof-label"><span class="proof-step">02</span><span>The appointment <small>Booking preview</small></span></div>
+          <a class="calendar-enlarge" href="/assets/demos/calendar-booking-preview.webp" target="_blank" rel="noopener" aria-label="View the illustrative booking calendar at full size"><img src="/assets/demos/calendar-booking-preview.webp" width="1536" height="1024" loading="lazy" alt="Illustrative calendar booking: a confirmed plumbing service visit on Monday from 2:30 to 3:30 PM"></a>
+          <figcaption><strong>Plumbing service visit · Monday, 2:30–3:30 PM</strong><span>Illustrative booking preview. <a href="/assets/demos/calendar-booking-preview.webp" target="_blank" rel="noopener">View larger ↗</a></span></figcaption>
+        </figure>
+      </div>
+      <div class="proof-footer"><p>Questions answered. Details confirmed. Appointment booked.</p><a class="price-link" href="/watch-ai-receptionist-demo#demo-booking-result">Read the call transcript →</a></div>
+    </div>
+    <p class="proof-note">Illustrative demo. Appointments follow your approved services, availability, and booking rules.</p>
   </div>
 </section>
 
